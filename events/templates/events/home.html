@@ -1,65 +1,466 @@
-{% extends 'events/base.html' %}
-{% block title %}Welcome to Event Manager{% endblock %}
-
-{% block content %}
-<div class="text-center py-16 px-6 bg-gradient-to-br from-green-700 to-green-900 rounded-xl text-white shadow-md">
-    <h1 class="text-5xl font-extrabold mb-4">Welcome to <span class="text-yellow-300">Event Manager</span></h1>
-    <p class="text-lg max-w-3xl mx-auto mb-6 leading-relaxed">
-        A smarter way to create, manage, and participate in events. Whether you're an
-        <span class="font-semibold text-yellow-200">Admin</span>, an
-        <span class="font-semibold text-yellow-200">Organizer</span>, or a
-        <span class="font-semibold text-yellow-200">Participant</span> — this platform brings all event workflows under one elegant dashboard.
-    </p>
-    <div class="flex justify-center space-x-4 mt-6">
+{% extends 'events/base.html' %} {% load static %} {% block title %}Welcome to
+Event Manager{% endblock %} {% block content %}
+<!-- Hero Section -->
+<section
+  class="relative py-16 md:py-24 px-4 bg-gradient-to-br from-green-700 via-green-800 to-green-900 text-white overflow-hidden"
+>
+  <div class="absolute inset-0 bg-black opacity-10"></div>
+  <div class="container mx-auto relative z-10">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+        Create <span class="text-yellow-300">Unforgettable</span> Events
+      </h1>
+      <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto leading-relaxed">
+        The all-in-one platform for planning, managing, and attending
+        extraordinary events
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4 mt-10">
         {% if not user.is_authenticated %}
-            <a href="{% url 'signup' %}" class="bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold py-2 px-6 rounded-xl transition duration-300">
-                Get Started
-            </a>
-            <a href="{% url 'login' %}" class="bg-white text-green-900 font-bold py-2 px-6 rounded-xl hover:bg-gray-100 transition duration-300">
-                Login
-            </a>
+        <a
+          href="{% url 'signup' %}"
+          class="bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold py-4 px-8 rounded-xl transition duration-300 transform hover:scale-105 shadow-lg"
+        >
+          Get Started Free
+        </a>
+        <a
+          href="{% url 'login' %}"
+          class="bg-white text-green-900 font-bold py-4 px-8 rounded-xl hover:bg-gray-100 transition duration-300 transform hover:scale-105 shadow-lg"
+        >
+          Login
+        </a>
         {% else %}
-            <a href="{% url 'redirect_dashboard' %}" class="bg-white text-green-900 font-bold py-2 px-6 rounded-xl hover:bg-gray-100 transition duration-300">
-                Go to Dashboard
-            </a>
+        <a
+          href="{% url 'redirect_dashboard' %}"
+          class="bg-white text-green-900 font-bold py-4 px-8 rounded-xl hover:bg-gray-100 transition duration-300 transform hover:scale-105 shadow-lg"
+        >
+          Go to Dashboard
+        </a>
         {% endif %}
+      </div>
     </div>
-</div>
+  </div>
+  <div
+    class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-gray-50 to-transparent"
+  ></div>
+</section>
 
-<div class="py-16 px-6 max-w-6xl mx-auto">
-    <h2 class="text-3xl font-bold text-gray-800 mb-10 text-center">Why Use Event Manager?</h2>
-    <div class="grid md:grid-cols-3 gap-8">
-        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition duration-300 border border-gray-100 group">
-            <div class="flex items-center space-x-3 mb-4">
-                <svg class="w-6 h-6 text-green-800 group-hover:text-yellow-500 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M12 6v6l4 2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="12" cy="12" r="10" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <h3 class="text-xl font-semibold text-green-800 group-hover:text-yellow-600 transition">Create & Organize Events</h3>
-            </div>
-            <p class="text-gray-600">Admins and Organizers can easily create, update, and categorize events with an intuitive interface.</p>
-        </div>
-
-        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition duration-300 border border-gray-100 group">
-            <div class="flex items-center space-x-3 mb-4">
-                <svg class="w-6 h-6 text-green-800 group-hover:text-yellow-500 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="12" cy="12" r="10" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <h3 class="text-xl font-semibold text-green-800 group-hover:text-yellow-600 transition">RSVP & Participate</h3>
-            </div>
-            <p class="text-gray-600">Participants can explore upcoming events, RSVP with one click, and manage their dashboard effortlessly.</p>
-        </div>
-
-        <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition duration-300 border border-gray-100 group">
-            <div class="flex items-center space-x-3 mb-4">
-                <svg class="w-6 h-6 text-green-800 group-hover:text-yellow-500 transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M3 12h18M12 3v18" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <h3 class="text-xl font-semibold text-green-800 group-hover:text-yellow-600 transition">Dashboard for All</h3>
-            </div>
-            <p class="text-gray-600">Role-based dashboards keep things organized. Each user sees what matters to them most.</p>
-        </div>
+<!-- Features Section -->
+<section class="py-16 md:py-24 px-4 bg-gray-50">
+  <div class="container mx-auto">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+        Everything You Need for Perfect Events
+      </h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        From small gatherings to large conferences, we provide tools for every
+        stage of event management
+      </p>
     </div>
-</div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div
+        class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 group"
+      >
+        <div
+          class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-yellow-100 transition"
+        >
+          <svg
+            class="w-7 h-7 text-green-700 group-hover:text-yellow-600 transition"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M12 6v6l4 2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-3">
+          Create & Organize Events
+        </h3>
+        <p class="text-gray-600">
+          Admins and Organizers can easily create, update, and categorize events
+          with an intuitive interface.
+        </p>
+      </div>
+
+      <div
+        class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 group"
+      >
+        <div
+          class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-yellow-100 transition"
+        >
+          <svg
+            class="w-7 h-7 text-green-700 group-hover:text-yellow-600 transition"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M9 12l2 2 4-4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-3">
+          RSVP & Participate
+        </h3>
+        <p class="text-gray-600">
+          Participants can explore upcoming events, RSVP with one click, and
+          manage their dashboard effortlessly.
+        </p>
+      </div>
+
+      <div
+        class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 group"
+      >
+        <div
+          class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-yellow-100 transition"
+        >
+          <svg
+            class="w-7 h-7 text-green-700 group-hover:text-yellow-600 transition"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M3 12h18M12 3v18"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-3">
+          Dashboard for All
+        </h3>
+        <p class="text-gray-600">
+          Role-based dashboards keep things organized. Each user sees what
+          matters to them most.
+        </p>
+      </div>
+
+      <div
+        class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 group"
+      >
+        <div
+          class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-yellow-100 transition"
+        >
+          <svg
+            class="w-7 h-7 text-green-700 group-hover:text-yellow-600 transition"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-3">
+          Attendee Management
+        </h3>
+        <p class="text-gray-600">
+          Track attendance, send notifications, and manage participant
+          communications all in one place.
+        </p>
+      </div>
+
+      <div
+        class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 group"
+      >
+        <div
+          class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-yellow-100 transition"
+        >
+          <svg
+            class="w-7 h-7 text-green-700 group-hover:text-yellow-600 transition"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-3">
+          Analytics & Reporting
+        </h3>
+        <p class="text-gray-600">
+          Gain insights into event performance, attendance trends, and
+          participant engagement.
+        </p>
+      </div>
+
+      <div
+        class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 group"
+      >
+        <div
+          class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-6 group-hover:bg-yellow-100 transition"
+        >
+          <svg
+            class="w-7 h-7 text-green-700 group-hover:text-yellow-600 transition"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-3">
+          Communication Tools
+        </h3>
+        <p class="text-gray-600">
+          Send updates, reminders, and announcements to keep all stakeholders
+          informed.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-16 md:py-24 px-4 bg-white">
+  <div class="container mx-auto">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+        How Event Manager Works
+      </h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        Simple steps to create and manage successful events
+      </p>
+    </div>
+
+    <div class="max-w-5xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div
+            class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6"
+          >
+            <span class="text-2xl font-bold text-green-700">1</span>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-800 mb-3">Sign Up</h3>
+          <p class="text-gray-600">
+            Create your account in seconds and choose your role
+          </p>
+        </div>
+
+        <div class="text-center">
+          <div
+            class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6"
+          >
+            <span class="text-2xl font-bold text-green-700">2</span>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-800 mb-3">
+            Create Events
+          </h3>
+          <p class="text-gray-600">
+            Set up your event details, dates, and registration options
+          </p>
+        </div>
+
+        <div class="text-center">
+          <div
+            class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6"
+          >
+            <span class="text-2xl font-bold text-green-700">3</span>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-800 mb-3">
+            Invite Participants
+          </h3>
+          <p class="text-gray-600">Share your event and manage RSVPs</p>
+        </div>
+
+        <div class="text-center">
+          <div
+            class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6"
+          >
+            <span class="text-2xl font-bold text-green-700">4</span>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-800 mb-3">
+            Manage & Analyze
+          </h3>
+          <p class="text-gray-600">
+            Track attendance and gather insights for future events
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-16 md:py-24 px-4 bg-gray-50">
+  <div class="container mx-auto">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+        What Our Users Say
+      </h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        Trusted by event organizers worldwide
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+        <div class="flex items-center mb-6">
+          <div
+            class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-700 font-bold mr-4"
+          >
+            SJ
+          </div>
+          <div>
+            <h4 class="font-semibold text-gray-800">Sarah Johnson</h4>
+            <p class="text-sm text-gray-500">Event Coordinator</p>
+          </div>
+        </div>
+        <p class="text-gray-600 italic">
+          "Event Manager has transformed how we organize our corporate events.
+          The dashboard makes it so easy to track RSVPs and communicate with
+          attendees."
+        </p>
+      </div>
+
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+        <div class="flex items-center mb-6">
+          <div
+            class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-700 font-bold mr-4"
+          >
+            MR
+          </div>
+          <div>
+            <h4 class="font-semibold text-gray-800">Michael Roberts</h4>
+            <p class="text-sm text-gray-500">Conference Organizer</p>
+          </div>
+        </div>
+        <p class="text-gray-600 italic">
+          "The analytics feature helped us understand participant engagement
+          like never before. We've improved our events significantly thanks to
+          these insights."
+        </p>
+      </div>
+
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+        <div class="flex items-center mb-6">
+          <div
+            class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-700 font-bold mr-4"
+          >
+            AL
+          </div>
+          <div>
+            <h4 class="font-semibold text-gray-800">Amanda Lee</h4>
+            <p class="text-sm text-gray-500">Community Manager</p>
+          </div>
+        </div>
+        <p class="text-gray-600 italic">
+          "As someone who organizes multiple community events monthly, this
+          platform has saved me countless hours. The interface is intuitive and
+          the features are exactly what I need."
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section
+  class="py-16 md:py-20 px-4 bg-gradient-to-r from-green-700 to-green-800 text-white"
+>
+  <div class="container mx-auto">
+    <div class="grid md:grid-cols-4 gap-8 text-center">
+      <div>
+        <div class="text-4xl md:text-5xl font-bold mb-2">500+</div>
+        <p class="text-lg text-green-100">Events Created</p>
+      </div>
+      <div>
+        <div class="text-4xl md:text-5xl font-bold mb-2">10k+</div>
+        <p class="text-lg text-green-100">Happy Users</p>
+      </div>
+      <div>
+        <div class="text-4xl md:text-5xl font-bold mb-2">98%</div>
+        <p class="text-lg text-green-100">Satisfaction Rate</p>
+      </div>
+      <div>
+        <div class="text-4xl md:text-5xl font-bold mb-2">24/7</div>
+        <p class="text-lg text-green-100">Support Available</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-16 md:py-24 px-4 bg-white">
+  <div class="container mx-auto">
+    <div
+      class="max-w-4xl mx-auto text-center bg-gradient-to-r from-green-50 to-yellow-50 rounded-2xl p-10 md:p-16 shadow-lg"
+    >
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">
+        Ready to Transform Your Event Management?
+      </h2>
+      <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+        Join thousands of organizers who trust Event Manager for their most
+        important events
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        {% if not user.is_authenticated %}
+        <a
+          href="{% url 'signup' %}"
+          class="bg-green-700 hover:bg-green-800 text-white font-bold py-4 px-8 rounded-xl transition duration-300 transform hover:scale-105 shadow-lg"
+        >
+          Start Free Trial
+        </a>
+        <a
+          href="{% url 'event_list' %}"
+          class="bg-white text-green-700 border border-green-700 font-bold py-4 px-8 rounded-xl hover:bg-green-50 transition duration-300 transform hover:scale-105"
+        >
+          Browse Events
+        </a>
+        {% else %}
+        <a
+          href="{% url 'redirect_dashboard' %}"
+          class="bg-green-700 hover:bg-green-800 text-white font-bold py-4 px-8 rounded-xl transition duration-300 transform hover:scale-105 shadow-lg"
+        >
+          Go to Dashboard
+        </a>
+        <a
+          href="{% url 'event_list' %}"
+          class="bg-white text-green-700 border border-green-700 font-bold py-4 px-8 rounded-xl hover:bg-green-50 transition duration-300 transform hover:scale-105"
+        >
+          Explore Events
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
 {% endblock %}

@@ -108,7 +108,16 @@ class EventDeleteView(DeleteView):
 def event_manage(request):
     user = request.user
     events = Event.objects.select_related('category') if user.is_superuser or user.groups.filter(name="Organizer").exists() else Event.objects.none()
-    return render(request, 'events/event_manage.html', {'events': events})
+
+    search_query = request.GET.get('search', '') 
+    if search_query:
+        events = events.filter(name__icontains=search_query)
+
+    return render(request, 'events/event_manage.html', {
+        'events': events,
+        'search_query': search_query  
+    })
+
 
 @login_required
 def event_search(request):
