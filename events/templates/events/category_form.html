@@ -1,44 +1,304 @@
 {% extends 'events/base.html' %}
-{% block title %}Manage Categories{% endblock %}
+{% block title %}Manage Categories - Event Manager{% endblock %}
 
 {% block content %}
-<div class="max-w-4xl mx-auto mt-10">
+<div class="space-y-8">
+  <!-- Header Section -->
+  <div class="text-center mb-8">
+    <h1 class="text-4xl font-bold text-gray-900 mb-2">Manage Categories</h1>
+    <p class="text-lg text-gray-600">Organize and manage your event categories</p>
+  </div>
 
-    {% if form %}
-    <div class="bg-white shadow-md rounded-xl border border-gray-200 p-6 mb-8">
-        <h2 class="text-2xl font-bold text-gray-800 mb-4">Add / Edit Category</h2>
-        <form method="post" class="space-y-4">
-            {% csrf_token %}
-            <div class="space-y-3">
-                {{ form.as_p }}
+  <!-- Add/Edit Category Form -->
+  {% if form %}
+  <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-8">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          {% if form.instance.pk %}
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+          {% else %}
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          {% endif %}
+        </svg>
+      </div>
+      <h2 class="text-2xl font-bold text-gray-800">
+        {% if form.instance.pk %}Edit Category{% else %}Add New Category{% endif %}
+      </h2>
+    </div>
+    
+    <form method="post" class="space-y-6">
+      {% csrf_token %}
+      
+      <!-- Non-field Errors -->
+      {% if form.non_field_errors %}
+      <div class="p-4 bg-red-50 border border-red-200 rounded-xl">
+        <div class="flex items-center gap-3 text-red-800">
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <div>
+            <h3 class="font-semibold">Please fix the following errors:</h3>
+            <ul class="mt-1 text-sm">
+              {% for error in form.non_field_errors %}
+              <li>{{ error }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Category Name -->
+        <div>
+          <label for="{{ form.name.id_for_label }}" class=" text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
+            <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            Category Name
+            <span class="text-red-500">*</span>
+          </label>
+          <input type="text" 
+                 name="{{ form.name.name }}" 
+                 id="{{ form.name.id_for_label }}" 
+                 value="{{ form.name.value|default:'' }}"
+                 class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 text-gray-900 placeholder-gray-500 transition-colors"
+                 placeholder="Enter category name"
+                 required>
+          {% if form.name.errors %}
+          <p class="text-red-500 text-sm mt-2 flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            {{ form.name.errors.0 }}
+          </p>
+          {% endif %}
+        </div>
+
+        <!-- Category Description -->
+        <div>
+          <label for="{{ form.description.id_for_label }}" class=" text-sm font-semibold text-gray-700 mb-3 flex items-center gap-2">
+            <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+            </svg>
+            Description
+          </label>
+          <textarea name="{{ form.description.name }}" 
+                    id="{{ form.description.id_for_label }}" 
+                    rows="3"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 text-gray-900 placeholder-gray-500 transition-colors resize-none"
+                    placeholder="Describe this category...">{{ form.description.value|default:'' }}</textarea>
+          {% if form.description.errors %}
+          <p class="text-red-500 text-sm mt-2 flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            {{ form.description.errors.0 }}
+          </p>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="flex flex-col sm:flex-row gap-4 justify-between items-center pt-6 border-t border-gray-200">
+        <button type="submit" 
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-8 rounded-xl transition-all duration-200 transform hover:-translate-y-0.5 shadow-lg hover:shadow-xl">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+          </svg>
+          {% if form.instance.pk %}Update Category{% else %}Create Category{% endif %}
+        </button>
+
+        <a href="{% url 'category_manage' %}" 
+           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-8 rounded-xl transition-all duration-200 transform hover:-translate-y-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+          {% if form.instance.pk %}Cancel Edit{% else %}Back to Categories{% endif %}
+        </a>
+      </div>
+    </form>
+  </div>
+  {% endif %}
+
+  <!-- All Categories Section - Only show when form is NOT present -->
+  {% if not form %}
+  <div class="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+    <!-- Header -->
+    <div class="px-6 py-4 bg-gradient-to-r from-purple-50 to-indigo-50 border-b border-purple-200">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7a4 4 0 010-5.66m0 0a4 4 0 015.66 0M7 7v14a2 2 0 002 2h6a2 2 0 002-2V7M7 7h10"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-xl font-bold text-gray-800">All Categories</h2>
+            <p class="text-sm text-gray-600">Manage your event categories</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="bg-purple-500 text-white text-sm font-medium px-3 py-1 rounded-full">
+            {{ categories|length }} categor{{ categories|length|pluralize:"y,ies" }}
+          </span>
+          <a href="{% url 'category_create' %}" 
+             class="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-200 transform hover:-translate-y-0.5 shadow-md hover:shadow-lg text-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            Add Category
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categories Grid -->
+    {% if categories %}
+    <div class="p-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for category in categories %}
+        <div class="group bg-gray-50 rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+          <!-- Category Header -->
+          <div class="flex items-start justify-between mb-4">
+            <h3 class="text-lg font-bold text-gray-900 group-hover:text-purple-700 transition-colors">
+              {{ category.name }}
+            </h3>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+              ID: {{ category.id }}
+            </span>
+          </div>
+
+          <!-- Category Description -->
+          <p class="text-gray-600 text-sm mb-6 line-clamp-2">
+            {{ category.description|default:"No description provided." }}
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+            <div class="flex items-center gap-3">
+              <a href="{% url 'category_update' category.pk %}" 
+                 class="inline-flex items-center gap-1 text-purple-600 hover:text-purple-800 font-medium text-sm transition-colors group/edit">
+                <svg class="w-4 h-4 group-hover/edit:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+                Edit
+              </a>
+              <a href="{% url 'category_delete' category.pk %}" 
+                 class="inline-flex items-center gap-1 text-red-600 hover:text-red-800 font-medium text-sm transition-colors group/delete">
+                <svg class="w-4 h-4 group-hover/delete:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+                Delete
+              </a>
             </div>
-            <button type="submit"
-                class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg font-semibold shadow-md transition">
-                Save
-            </button>
-        </form>
+            
+            <!-- Events Count (if available in context) -->
+            <span class="text-xs text-gray-500 font-medium">
+              {% if category.event_set.count %}
+                {{ category.event_set.count }} event{{ category.event_set.count|pluralize }}
+              {% endif %}
+            </span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% else %}
+    <!-- Empty State -->
+    <div class="text-center py-16">
+      <div class="max-w-md mx-auto">
+        <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+          <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7a4 4 0 010-5.66m0 0a4 4 0 015.66 0M7 7v14a2 2 0 002 2h6a2 2 0 002-2V7M7 7h10"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">No Categories Yet</h3>
+        <p class="text-gray-600 mb-6">
+          Get started by creating your first event category to organize your events.
+        </p>
+        <a href="{% url 'category_create' %}" 
+           class="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 transform hover:-translate-y-0.5 shadow-lg hover:shadow-xl">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          Create First Category
+        </a>
+      </div>
     </div>
     {% endif %}
 
-    <h3 class="text-xl font-semibold text-gray-800 mb-4">All Categories</h3>
-    <div class="grid md:grid-cols-2 gap-6">
-        {% for category in categories %}
-        <div
-            class="bg-white shadow-sm border border-gray-200 rounded-xl p-5 hover:shadow-lg transition flex justify-between items-start">
-            <div>
-                <p class="text-lg font-bold text-gray-700">{{ category.name }}</p>
-                <p class="text-gray-600 text-sm">{{ category.description|default:"No description provided." }}</p>
-            </div>
-            <div class="flex flex-col gap-2 text-sm font-semibold">
-                <a href="{% url 'category_update' category.pk %}"
-                    class="text-purple-600 hover:text-purple-800 transition">✏️ Edit</a>
-                <a href="{% url 'category_delete' category.pk %}"
-                    class="text-red-600 hover:text-red-800 transition">🗑️ Delete</a>
-            </div>
-        </div>
-        {% empty %}
-        <p class="text-gray-600 col-span-2">No categories available.</p>
-        {% endfor %}
+    <!-- Footer -->
+    {% if categories %}
+    <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
+      <div class="flex items-center justify-between text-sm text-gray-600">
+        <span>Total: {{ categories|length }} categor{{ categories|length|pluralize:"y,ies" }}</span>
+        <span class="text-xs">Last updated: {% now "F j, Y" %}</span>
+      </div>
     </div>
+    {% endif %}
+  </div>
+  {% endif %}
 </div>
+
+<style>
+  /* Custom line clamp utility */
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  /* Smooth transitions */
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Auto-focus first input field when form is present
+    const firstInput = document.querySelector('input[type="text"]');
+    if (firstInput) firstInput.focus();
+
+    // Add real-time validation
+    const inputs = document.querySelectorAll('input, textarea');
+    inputs.forEach(input => {
+      input.addEventListener('blur', function() {
+        if (this.value.trim() !== '') {
+          if (this.checkValidity()) {
+            this.classList.remove('border-red-300');
+            this.classList.add('border-green-300');
+          } else {
+            this.classList.remove('border-green-300');
+            this.classList.add('border-red-300');
+          }
+        }
+      });
+      
+      input.addEventListener('focus', function() {
+        this.classList.remove('border-red-300', 'border-green-300');
+      });
+    });
+
+    // Add fade-in animations for category cards (only when categories section is shown)
+    {% if not form %}
+    const categoryCards = document.querySelectorAll('.group');
+    categoryCards.forEach((card, index) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      
+      setTimeout(() => {
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      }, index * 100);
+    });
+    {% endif %}
+  });
+</script>
 {% endblock %}

@@ -63,10 +63,10 @@ class UserForm(forms.ModelForm):
         label='Password'
     )
 
-    groups = forms.ModelChoiceField(
+    groups = forms.ModelMultipleChoiceField( 
         queryset=Group.objects.all(),
         required=True,
-        widget=forms.Select(attrs={
+        widget=forms.SelectMultiple(attrs={
             'class': 'bg-gray-100 border border-gray-300 rounded w-full px-4 py-2 shadow-sm'
         }),
         label='User Role'
@@ -90,6 +90,6 @@ class UserForm(forms.ModelForm):
         if commit:
             user.save()
             user.groups.clear()
-            user.groups.add(self.cleaned_data['groups'])
+            user.groups.set(self.cleaned_data['groups'])
         return user
 
